@@ -20,7 +20,7 @@ Node 22 이상.
 | --- | --- |
 | `/` | 홈 — 슬로건, 선정·파트너십 상패, 기술(핀 스크롤), 기존 방식 비교, 제품, 메일 문의 |
 | `/about` | 회사 소개 — 미션, 이름의 뜻, 가치, 연혁, 함께하는 곳 |
-| `/technology` | 기술 — 특허 출원 영역, 지식재산 대장, 데이터 파이프라인(스크롤 단계), 경계 |
+| `/technology` | 기술 — 핵심 기술 3가지, 데이터 파이프라인(스크롤 단계), 경계 |
 | `/products` | 제품 — 글루밍 상세, 제품 기준 |
 | `/contact` | 문의 — 메일(유형별 제목 자동 입력), 찾아오시는 길 |
 | `/privacy` | 기업 웹사이트 개인정보처리방침 |
@@ -46,7 +46,7 @@ Node 22 이상.
 
 ### 3. 확인 가능한 사실만
 
-- 특허는 **출원(심사 진행 중)** 으로만 표기한다. 등록된 권리처럼 쓰지 않는다.
+- 특허는 사이트에서 거의 언급하지 않는다. 건수·심사 상태를 쓰지 않고, 등록된 권리로 읽히는 표현('특허 보유' 등)은 금지.
 - 사업자등록번호·통신판매업 신고번호 등 등록 정보는 **푸터에만** 둔다. 본문 섹션으로 올리지 않는다.
 - 대표자 생년월일·주민등록번호 등 개인정보는 어떤 파일에도 넣지 않는다.
 
@@ -60,11 +60,11 @@ src/
 │   ├── brand/      로고 원본 PNG (가로/세로 × 네이비/화이트, GM 심볼)
 │   ├── fonts/      PretendardVariable.woff2 (self-host)
 │   └── product/    글루밍 로고 · 앱 스크린샷
-├── components/     Nav · Footer · SectionHead · Honors(상패) · IpLedger(지식재산) · Compare · ScrollSteps
+├── components/     Nav · Footer · SectionHead · Honors(수상·선정 목록) · Banner · Compare · ScrollSteps
 ├── layouts/        Layout.astro (메타 · JSON-LD · 모션 부트)
 ├── lib/
 │   ├── company.ts      회사 정보 단일 출처 (증빙 서류 기재값)
-│   ├── credentials.ts  특허 출원 영역 · 지식재산 현황 · 선정·파트너십 · 입주
+│   ├── credentials.ts  핵심 기술 · 수상·선정·파트너십 · 입주
 │   ├── mail.ts         제목을 채운 문의 mailto
 │   ├── assets.ts       이미지 · 제품 목록
 │   ├── links.ts        외부 링크 단일 출처

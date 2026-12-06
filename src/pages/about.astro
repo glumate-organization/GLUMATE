@@ -6,7 +6,6 @@ import SectionHead from '../components/SectionHead.astro';
 import Honors from '../components/Honors.astro';
 import Banner from '../components/Banner.astro';
 import { logos, mood } from '../lib/assets';
-import { patentSummary } from '../lib/credentials';
 import { links } from '../lib/links';
 
 const title = '회사 소개 — 글루메이트 (GLUMATE)';
@@ -30,11 +29,6 @@ const history = [
     date: '2026.03',
     title: '청년창업사관학교 16기 선정',
     body: '중소벤처기업진흥공단이 운영하는 청년창업사관학교 16기에 선정되었습니다.',
-  },
-  {
-    date: '2026.06',
-    title: `특허 ${patentSummary.count}건 출원`,
-    body: '혈당 예측과 건강 상태 해석에 관한 기술 3건을 특허 출원했습니다. 현재 심사가 진행 중입니다.',
   },
   {
     date: '2026.07',
@@ -177,7 +171,7 @@ const history = [
         함께하는 곳
         <Fragment slot="sub">
           수상·선정·협력 이력입니다.
-          특허를 비롯한 지식재산은 <a href={url('/technology')}>기술 페이지</a>에 정리했습니다.
+          기술은 <a href={url('/technology')}>기술 페이지</a>에 정리했습니다.
         </Fragment>
       </SectionHead>
 

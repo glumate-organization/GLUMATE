@@ -4,15 +4,14 @@ import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/url';
 import SectionHead from '../components/SectionHead.astro';
 import ScrollSteps from '../components/ScrollSteps.astro';
-import IpLedger from '../components/IpLedger.astro';
 import Banner from '../components/Banner.astro';
-import { ipTotals, patentAreas, patentSummary } from '../lib/credentials';
+import { techAreas } from '../lib/credentials';
 import { links } from '../lib/links';
-import { mood, patentPhotos } from '../lib/assets';
+import { mood, techPhotos } from '../lib/assets';
 
 const title = '기술 — 글루메이트 (GLUMATE)';
 const description =
-  '글루메이트는 연속혈당측정 데이터를 해석하는 기술로 특허 3건을 출원했고, 상표·디자인 출원과 글루밍즈 캐릭터 저작권 등록까지 지식재산을 갖춰 가고 있습니다. ㈜아이센스와 개발 파트너십을 맺었습니다.';
+  '글루메이트는 연속혈당측정(CGM) 데이터를 연동·예측·해석하는 기술을 직접 개발합니다. ㈜아이센스와 개발 파트너십을 맺고 케어센스 에어 데이터를 연동합니다.';
 
 // 데이터가 지나는 길 — 우리가 실제로 만든 흐름. 단계마다 무엇을, 어떻게 하는지 구체적으로 적는다.
 const pipeline = [
@@ -31,14 +30,14 @@ const pipeline = [
   {
     en: 'Prediction',
     title: '선택하기 전에 보는 단기 예측',
-    desc: '최근 데이터와 운동 강도(METs)를 함께 계산해, 선택지마다 앞으로의 흐름이 어떻게 달라질지 미리 그려 봅니다. 짧게 착용한 데이터로도 개인에게 맞춘 예측을 만드는 기술은 특허를 출원했습니다.',
-    points: ['개인 맞춤 예측', '운동 강도 반영', '특허 출원'],
+    desc: '최근 데이터와 운동 강도(METs)를 함께 계산해, 선택지마다 앞으로의 흐름이 어떻게 달라질지 미리 그려 봅니다. 짧게 착용한 데이터로도 개인에게 맞춘 예측을 만듭니다.',
+    points: ['개인 맞춤 예측', '운동 강도 반영', '짧은 착용 데이터'],
   },
   {
     en: 'Interpretation',
     title: '여러 지표를 하나의 상태로 읽기 쉽게',
     desc: '혈당·활동·수면 같은 여러 지표를 하나의 건강 상태 점수로 합치고, 숫자 대신 글루밍즈 캐릭터의 표정과 짧은 문장으로 오늘의 상태를 전합니다.',
-    points: ['건강 상태 점수', '캐릭터 표현', '특허 출원'],
+    points: ['건강 상태 점수', '캐릭터 표현', '여러 지표 통합'],
   },
 ];
 ---
@@ -54,13 +53,12 @@ const pipeline = [
         <span class="line" style="--i:1"><span class="accent">읽는 방법을 만듭니다</span></span>
       </h1>
       <p class="page-lead intro" style="--i:1">
-        같은 센서 값을 받아도, 그것을 어떻게 해석하느냐에 따라 사용자에게 남는 것이 달라집니다.
-        글루메이트는 그 해석하는 방법에 대해 특허 {patentSummary.count}건을 출원했습니다.
+        같은 센서 값이라도 어떻게 해석하느냐에 따라 쓸모가 달라집니다.
+        글루메이트는 혈당 데이터를 연동하고, 예측하고, 해석하는 기술을 직접 개발합니다.
       </p>
       <div class="head-tags intro" style="--i:2">
-        <span class="tag">{patentSummary.filedLabel}</span>
-        <span class="tag">{patentSummary.statusLabel}</span>
-        <span class="tag">지식재산 {ipTotals.all}건</span>
+        <span class="tag">CGM 데이터 연동</span>
+        <span class="tag">개인 맞춤 예측</span>
         <span class="tag">㈜아이센스 개발 파트너십</span>
       </div>
     </div>
@@ -70,21 +68,20 @@ const pipeline = [
     <Banner photo={mood.nightDesk} />
   </div>
 
-  <!-- ─── 특허 출원 영역 ───────────────────────────────── -->
+  <!-- ─── 핵심 기술 ─────────────────────────────────────── -->
   <section class="section patents">
     <div class="patents-grid-bg" aria-hidden="true"></div>
     <div class="container">
-      <SectionHead eyebrow="01 · Patents Pending" variant="split" light>
-        출원한 기술 세 가지
+      <SectionHead eyebrow="01 · Core Technology" variant="split" light>
+        핵심 기술 세 가지
         <Fragment slot="sub">
-          아래는 출원한 기술의 영역을 간단히 옮긴 것입니다.
-          심사가 진행 중이므로 구체적인 청구 범위는 공개하지 않습니다.
+          혈당 데이터를 예측하고 해석하는 세 가지 기술입니다.
         </Fragment>
       </SectionHead>
 
       <div class="patent-list" data-reveal="stagger">
         {
-          patentAreas.map((p) => (
+          techAreas.map((p) => (
             <article class="patent">
               <span class="patent-no">{p.no}</span>
               <div class="patent-body">
@@ -92,11 +89,11 @@ const pipeline = [
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </div>
-              {patentPhotos[p.no] && (
+              {techPhotos[p.no] && (
                 <div class="patent-photo">
                   <Image
-                    src={patentPhotos[p.no].tech.img}
-                    alt={patentPhotos[p.no].tech.alt}
+                    src={techPhotos[p.no].tech.img}
+                    alt={techPhotos[p.no].tech.alt}
                     widths={[320, 640]}
                     sizes="(max-width: 860px) 100vw, 300px"
                   />
@@ -107,29 +104,14 @@ const pipeline = [
         }
       </div>
 
-      <p class="patent-note">{patentSummary.note}</p>
     </div>
   </section>
 
-  <!-- ─── 지식재산 ─────────────────────────────────────── -->
-  <section class="section">
-    <div class="container">
-      <SectionHead eyebrow="02 · Intellectual Property" variant="split">
-        기술과 브랜드를 함께 지킵니다
-        <Fragment slot="sub">
-          기술은 특허로, 이름과 얼굴은 상표와 디자인으로, 글루밍즈 캐릭터는 저작권으로 지켜 두었습니다.
-        </Fragment>
-      </SectionHead>
-      <div data-reveal>
-        <IpLedger />
-      </div>
-    </div>
-  </section>
 
   <!-- ─── 데이터가 지나는 길 ───────────────────────────── -->
   <section class="section pipe-section">
     <div class="container">
-      <SectionHead eyebrow="03 · How It Works" variant="split">
+      <SectionHead eyebrow="02 · How It Works" variant="split">
         데이터가 지나는 길
         <Fragment slot="sub">
           센서에서 나온 값이 사용자의 화면에 닿기까지 거치는 네 단계입니다. 스크롤을 내리면 단계마다 오른쪽 도식이 바뀝니다.
@@ -213,7 +195,7 @@ const pipeline = [
     font-weight: 700;
   }
 
-  /* ── 특허 ─────────────────────────────────────────── */
+  /* ── 핵심 기술 ──────────────────────────────────────── */
   .patents {
     position: relative;
     background: var(--navy-ink);
@@ -281,11 +263,6 @@ const pipeline = [
     color: var(--on-dark-2);
     font-size: 15px;
     line-height: 1.85;
-  }
-  .patent-note {
-    margin-top: var(--sp-6);
-    color: rgba(168, 189, 218, 0.75);
-    font-size: 13px;
   }
 
   /* ── 파이프라인 ───────────────────────────────────── */

@@ -109,8 +109,8 @@ export const mood = {
   morningDesk: { img: morningDesk, alt: '아침 햇살이 드는 창가의 책상' },
 } satisfies Record<string, MoodPhoto>;
 
-/** 특허 출원 영역(credentials.ts patentAreas 의 no)별 사진 — 홈 카드 / 기술 페이지 */
-export const patentPhotos: Record<string, { home: MoodPhoto; tech: MoodPhoto }> = {
+/** 핵심 기술(credentials.ts techAreas 의 no)별 사진 — 홈 카드 / 기술 페이지 */
+export const techPhotos: Record<string, { home: MoodPhoto; tech: MoodPhoto }> = {
   '01': { home: mood.sensorArm, tech: mood.sensorApply },
   '02': { home: mood.riverRun, tech: mood.runShoes },
   '03': { home: mood.mealPhone, tech: mood.phoneStill },
