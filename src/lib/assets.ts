@@ -26,6 +26,7 @@ export const logos = {
 
 // ── 제품 이미지 (글루밍) ───────────────────────────────
 import glumingLogo from '../assets/product/gluming-logo.png';
+// 앱 화면 — 2026.11 시뮬레이터 캡처 (문서작업전용폴더/앱화면캡처본/2026.11.11)
 import glumingHome from '../assets/product/gluming-home.png';
 import glumingSim from '../assets/product/gluming-sim.png';
 import glumingReport from '../assets/product/gluming-report.png';
@@ -33,8 +34,8 @@ import glumingReport from '../assets/product/gluming-report.png';
 export const productImages = {
   glumingLogo,
   glumingHome, // 홈 — 오늘의 컨디션
-  glumingSim, // 운동별 예상 변화 비교
-  glumingReport, // 14일 리포트
+  glumingSim, // 먹기 전 예상 혈당 변화
+  glumingReport, // 혈당 리포트 (7·14·30일)
 };
 
 // ── 제품 목록 ──────────────────────────────────────────
@@ -72,8 +73,8 @@ export const products: Product[] = [
     logo: glumingLogo,
     shots: [
       { img: glumingHome, caption: '오늘의 컨디션을 한눈에' },
-      { img: glumingSim, caption: '행동 전에 흐름을 미리 살펴보기' },
-      { img: glumingReport, caption: '2주 단위로 돌아보는 리포트' },
+      { img: glumingSim, caption: '먹기 전에 흐름을 미리 살펴보기' },
+      { img: glumingReport, caption: '기간별로 돌아보는 혈당 리포트' },
     ],
   },
 ];
