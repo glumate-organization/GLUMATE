@@ -10,6 +10,8 @@ export interface PatentArea {
   area: string;
   title: string;
   body: string;
+  /** 홈 카드용 — 한 문장 평서문 */
+  homeBody: string;
 }
 
 export const patentAreas: PatentArea[] = [
@@ -18,18 +20,21 @@ export const patentAreas: PatentArea[] = [
     area: 'Personalization',
     title: '짧게 착용해도 남는 개인 맞춤 예측',
     body: '센서를 오래 붙이고 있지 않아도, 짧은 기간의 측정 데이터로 그 사람에게 맞는 혈당 흐름을 그려내는 기술입니다.',
+    homeBody: '짧은 기간의 측정 데이터로 개인에게 맞는 혈당 흐름을 예측한다.',
   },
   {
     no: '02',
     area: 'Prediction',
     title: '운동 강도를 반영한 단기 예측',
     body: '최근 데이터와 운동 강도(METs)를 함께 계산해, 지금 이 운동을 하면 흐름이 어떻게 달라질지 미리 살펴볼 수 있게 합니다.',
+    homeBody: '최근 데이터와 운동 강도(METs)로 운동 후의 흐름을 미리 계산한다.',
   },
   {
     no: '03',
     area: 'Interpretation',
     title: '여러 지표를 하나의 상태로',
     body: '혈당·활동 같은 여러 생체 지표를 하나의 건강 상태 점수로 합치고, 숫자 대신 캐릭터의 표정으로 전합니다.',
+    homeBody: '혈당·활동 지표를 하나의 상태 점수로 합쳐 캐릭터 표정으로 보여준다.',
   },
 ];
 

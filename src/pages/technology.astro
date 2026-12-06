@@ -1,11 +1,14 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/url';
 import SectionHead from '../components/SectionHead.astro';
 import ScrollSteps from '../components/ScrollSteps.astro';
 import IpLedger from '../components/IpLedger.astro';
+import Banner from '../components/Banner.astro';
 import { ipTotals, patentAreas, patentSummary } from '../lib/credentials';
 import { links } from '../lib/links';
+import { mood, patentPhotos } from '../lib/assets';
 
 const title = '기술 — 글루메이트 (GLUMATE)';
 const description =
@@ -63,6 +66,10 @@ const pipeline = [
     </div>
   </section>
 
+  <div class="banner-gap">
+    <Banner photo={mood.nightDesk} />
+  </div>
+
   <!-- ─── 특허 출원 영역 ───────────────────────────────── -->
   <section class="section patents">
     <div class="patents-grid-bg" aria-hidden="true"></div>
@@ -85,6 +92,16 @@ const pipeline = [
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </div>
+              {patentPhotos[p.no] && (
+                <div class="patent-photo">
+                  <Image
+                    src={patentPhotos[p.no].tech.img}
+                    alt={patentPhotos[p.no].tech.alt}
+                    widths={[320, 640]}
+                    sizes="(max-width: 860px) 100vw, 300px"
+                  />
+                </div>
+              )}
             </article>
           ))
         }
@@ -145,6 +162,9 @@ const pipeline = [
 </Layout>
 
 <style>
+  .banner-gap {
+    padding-bottom: var(--section-y);
+  }
   /* ── 페이지 헤더 ──────────────────────────────────── */
   .page-head {
     position: relative;
@@ -213,18 +233,31 @@ const pipeline = [
   }
   .patent {
     display: grid;
-    grid-template-columns: 92px minmax(0, 1fr);
+    grid-template-columns: 92px minmax(0, 1fr) 300px;
+    align-items: center;
     gap: clamp(16px, 3vw, 40px);
     padding: clamp(26px, 3vw, 38px) 0;
     border-bottom: 1px solid var(--rule-dark);
   }
   .patent-no {
+    align-self: start;
     color: rgba(168, 189, 218, 0.55);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.12em;
     font-variant-numeric: tabular-nums;
     padding-top: 4px;
+  }
+  .patent-photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    border: 1px solid var(--rule-dark);
+  }
+  .patent-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .patent-area {
     display: inline-block;
@@ -291,6 +324,9 @@ const pipeline = [
     .patent {
       grid-template-columns: 1fr;
       gap: 4px;
+    }
+    .patent-photo {
+      margin-top: var(--sp-4);
     }
   }
 </style>

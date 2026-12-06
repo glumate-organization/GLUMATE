@@ -4,6 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import { products } from '../lib/assets';
 import { links } from '../lib/links';
+import { articles, articleHref } from '../lib/magazine';
+import { url } from '../lib/url';
 
 const title = '제품 — 글루메이트 (GLUMATE)';
 const description =
@@ -12,6 +14,8 @@ const description =
 // 기능의 자세한 설명·화면은 제품 사이트(gluming.app)에 둔다.
 // 여기(회사 사이트)는 글루밍이 무엇이 다른지와, 어디에서 쓰이고 있는지만 보여준다.
 const gluming = products[0];
+// 현장 띠 — 매거진의 장대 웰니스 기사 사진(실제 현장)과 연결
+const fieldStory = articles.find((a) => a.slug === 'jangdae-wellness-makers');
 // 사이트 전체에서 이 화면(14일 리포트)은 여기서만 쓴다. 홈은 홈·시뮬레이션 화면을 쓴다.
 const shot = gluming.shots![2];
 
@@ -141,13 +145,28 @@ const values = [
   <!-- ─── 현장에서 ─────────────────────────────────────── -->
   <section class="section-tight">
     <div class="container">
-      <div class="field" data-reveal>
-        <p class="field-kicker">In the field · 2026.10</p>
-        <p class="field-text">
-          글루밍은 앱 밖에서도 쓰이고 있습니다. 대전시 장대 웰니스 메이커스 대상 수상 이후,
-          대전시와 함께 지역 시민을 위한 혈당 관리 프로그램을 운영하고 있습니다.
-        </p>
-      </div>
+      {
+        fieldStory && (
+          <a class="field" href={url(articleHref(fieldStory.slug))} data-reveal>
+            <div class="field-photo">
+              <Image
+                src={fieldStory.cover.img}
+                alt={fieldStory.cover.alt}
+                widths={[360, 720]}
+                sizes="(max-width: 900px) 100vw, 320px"
+              />
+            </div>
+            <div>
+              <p class="field-kicker">In the field · {fieldStory.dateLabel}</p>
+              <p class="field-text">
+                글루밍은 앱 밖에서도 쓰이고 있습니다. 대전시 장대 웰니스 메이커스 대상 수상 이후,
+                장대동 상인회·주민과 함께 연속혈당측정 체험 프로그램을 운영했습니다.
+              </p>
+              <span class="field-more">현장 이야기 보기 →</span>
+            </div>
+          </a>
+        )
+      }
       <p class="note">
         글루밍은 생활습관 관리를 돕는 웰니스 서비스입니다. 질병을 진단하거나 치료하지 않으며,
         의료진의 진료를 대체하지 않습니다.
@@ -354,14 +373,35 @@ const values = [
   /* ── 현장 ── */
   .field {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: var(--sp-6);
-    align-items: baseline;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: var(--sp-7);
+    align-items: center;
     padding: var(--sp-6) var(--sp-7);
     background: var(--navy-ink);
     background-image: var(--grid-dark);
     background-size: 48px 48px;
     border-radius: var(--r-lg);
+  }
+  .field-photo {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--r-md);
+  }
+  .field-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .field-more {
+    display: inline-block;
+    margin-top: var(--sp-4);
+    color: var(--on-dark-accent);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    transition: transform var(--dur-2) var(--ease);
+  }
+  .field:hover .field-more {
+    transform: translateX(4px);
   }
   .field-kicker {
     color: var(--on-dark-accent);
@@ -371,6 +411,7 @@ const values = [
     text-transform: uppercase;
   }
   .field-text {
+    margin-top: var(--sp-2);
     color: #fff;
     font-size: var(--fs-lead);
     line-height: var(--lh-body);

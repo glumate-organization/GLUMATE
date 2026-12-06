@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Honors from '../components/Honors.astro';
 import Compare from '../components/Compare.astro';
-import { logos, products } from '../lib/assets';
+import { logos, patentPhotos, products } from '../lib/assets';
 import { company } from '../lib/company';
 import { ipPortfolio, ipTotals, patentAreas, patentSummary } from '../lib/credentials';
 import { links } from '../lib/links';
@@ -16,7 +16,7 @@ const description =
   '글루메이트는 연속혈당측정 데이터를 일상의 행동으로 잇는 헬스케어 소프트웨어 회사입니다. 대전시 장대 웰니스 메이커스 대상을 받았고, 특허·상표·디자인 출원과 캐릭터 저작권 등록으로 기술과 브랜드를 지키고, ㈜아이센스와 개발 파트너십을 맺었으며, 청년창업사관학교 16기에 선정되었습니다.';
 
 // 히어로 제목 — 줄 단위로 마스크 리빌된다
-const heroLines = ['더 많은 사람들이', '건강하게 살 수 있는', '세상을 만듭니다'];
+const heroLines = ['더 많은 사람이', '건강하게 사는 세상,', '우리가 만든다.'];
 
 const gluming = products[0];
 ---
@@ -38,8 +38,8 @@ const gluming = products[0];
           }
         </h1>
         <p class="hero-lead intro" style="--i:1">
-          글루메이트는 연속혈당측정(CGM) 데이터를 일상의 행동으로 잇는 소프트웨어를 만듭니다.
-          숫자를 더 보여주는 대신, 오늘 무엇을 하면 좋을지 스스로 알 수 있도록 돕습니다.
+          혈당 그래프는 지난 일만 보여준다.
+          글루메이트는 먹기 전에, 움직이기 전에 먼저 보여주겠다.
         </p>
         <div class="hero-actions intro" style="--i:2">
           <a href={url('/technology')} class="btn btn-primary">기술 보기</a>
@@ -74,8 +74,8 @@ const gluming = products[0];
       <SectionHead eyebrow="01 · Recognition" variant="split">
         수상 · 선정 · 파트너십
         <Fragment slot="sub">
-          항목을 누르면 자세한 이야기로 이어집니다.
-          지난 소식은 <a href={url('/magazine')}>매거진</a>에 모아 두었습니다.
+          2026년 설립 이후의 주요 이력이다. 항목을 누르면 자세한 내용을 볼 수 있다.
+          지난 소식은 <a href={url('/magazine')}>매거진</a>에 있다.
         </Fragment>
       </SectionHead>
       <div data-reveal>
@@ -91,10 +91,10 @@ const gluming = products[0];
       <div class="pin-track" data-pin-track>
         <div class="tech-panel">
           <span class="eyebrow eyebrow-light">02 · Technology</span>
-          <h2 class="tech-title">기술로 증명합니다</h2>
+          <h2 class="tech-title">기술로 증명한다.</h2>
           <p class="tech-sub">
-            혈당 데이터를 해석하는 방법에 대해 특허 {patentSummary.count}건을 출원했습니다.
-            {patentSummary.filedLabel}, 지금은 심사가 진행 중입니다.
+            혈당을 읽는 방법으로 특허 {patentSummary.count}건을 출원했다.
+            지금 심사가 진행 중이다.
           </p>
           <a href={url('/technology')} class="btn btn-on-dark tech-cta">기술 자세히 보기</a>
         </div>
@@ -102,10 +102,22 @@ const gluming = products[0];
         {
           patentAreas.map((p) => (
             <article class="tech-card">
-              <span class="tech-no">{p.no}</span>
-              <span class="tech-area">{p.area}</span>
+              {patentPhotos[p.no] && (
+                <div class="tech-photo">
+                  <Image
+                    src={patentPhotos[p.no].home.img}
+                    alt={patentPhotos[p.no].home.alt}
+                    widths={[400, 760]}
+                    sizes="380px"
+                  />
+                </div>
+              )}
+              <div class="tech-meta">
+                <span class="tech-no">{p.no}</span>
+                <span class="tech-area">{p.area}</span>
+              </div>
               <h3>{p.title}</h3>
-              <p>{p.body}</p>
+              <p>{p.homeBody}</p>
             </article>
           ))
         }
@@ -133,10 +145,9 @@ const gluming = products[0];
   <section class="section">
     <div class="container">
       <SectionHead eyebrow="03 · Approach" variant="split">
-        같은 하루, 알게 되는 시점이 다릅니다
+        먹고 나서 보면 늦다
         <Fragment slot="sub">
-          몸에 관한 숫자는 이미 충분히 많습니다. 우리는 그 숫자가 다음 선택에 쓰일 수 있도록,
-          알게 되는 시점을 행동 뒤에서 행동 앞으로 옮깁니다.
+          글루밍은 식사와 운동 전에 예상 흐름을 먼저 보여준다.
         </Fragment>
       </SectionHead>
       <div data-reveal>
@@ -149,9 +160,9 @@ const gluming = products[0];
   <section class="section product-section">
     <div class="container">
       <SectionHead eyebrow="04 · Products" variant="split">
-        기술이 사용자에게 닿는 자리
+        그 기술, 글루밍에 담았다
         <Fragment slot="sub">
-          지금까지의 기술은 웰니스 앱 글루밍에 담겨 있습니다.
+          App Store와 Google Play에서 지금 쓸 수 있다.
         </Fragment>
       </SectionHead>
 
@@ -164,9 +175,9 @@ const gluming = products[0];
             </h3>
           </div>
           <p class="product-tagline">{gluming.tagline}</p>
-          <p class="product-summary">{gluming.summary}</p>
-          <p class="product-pointer">
-            기능과 사용 방법은 제품 사이트 gluming.app에서 확인하실 수 있습니다.
+          <p class="product-summary">
+            CGM 센서 값과 걸음·식사·운동 기록을 하나로 잇는다.
+            고르기 전에 흐름을 미리 그려 본다.
           </p>
           <div class="product-actions">
             <a
@@ -195,7 +206,7 @@ const gluming = products[0];
   <section class="section-tight">
     <div class="container mail-line" data-reveal>
       <p class="mail-text">
-        함께 만들 이야기가 있으신가요? {company.email}로 문의 메일을 보내 주시면 빠르게 답해 드릴게요.
+        제휴·협업·투자 문의는 메일로 받는다. <b>{company.email}</b>
       </p>
       <a href={mailto('협업 문의')} class="btn btn-ghost">메일 보내기</a>
     </div>
@@ -298,7 +309,8 @@ const gluming = products[0];
     padding-inline: max(24px, calc((100vw - var(--maxw)) / 2));
     align-items: stretch;
     /* 고정된 높이를 줘야 카드가 화면을 채우고 '멈춰 선' 느낌이 산다 */
-    height: min(50vh, 380px);
+    /* 카드 위 사진(4:3)까지 들어가는 높이. 화면이 낮으면 사진이 먼저 줄어든다 */
+    height: min(72vh, 540px);
   }
   .tech-panel {
     flex: 0 0 auto;
@@ -330,7 +342,9 @@ const gluming = products[0];
     width: clamp(280px, 27vw, 380px);
     display: flex;
     flex-direction: column;
-    padding: clamp(26px, 2.6vw, 36px);
+    --card-pad: clamp(26px, 2.6vw, 36px);
+    padding: var(--card-pad);
+    overflow: hidden;
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid var(--rule-dark);
     border-radius: var(--r-lg);
@@ -339,6 +353,36 @@ const gluming = products[0];
   .tech-card:hover {
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.3);
+  }
+  /* 카드 윗부분을 꽉 채우는 사진 — 네이비 면에 자연스럽게 녹도록 아래를 살짝 어둡게 */
+  .tech-photo {
+    position: relative;
+    flex: 0 1 auto;
+    min-height: 0;
+    margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .tech-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0, 27, 61, 0.55));
+  }
+  .tech-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-2) var(--ease);
+  }
+  .tech-card:hover .tech-photo :global(img) {
+    transform: scale(1.03);
+  }
+  .tech-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-top: var(--sp-5);
   }
   .tech-no {
     color: rgba(168, 189, 218, 0.55);
@@ -349,9 +393,7 @@ const gluming = products[0];
   }
   .tech-area {
     display: inline-block;
-    margin-top: 18px;
     padding: 4px 11px;
-    align-self: flex-start;
     border: 1px solid var(--rule-dark);
     border-radius: var(--r-pill);
     color: var(--on-dark-accent);
@@ -496,13 +538,6 @@ const gluming = products[0];
     font-size: 15.5px;
     line-height: 1.8;
   }
-  .product-pointer {
-    margin-top: var(--sp-5);
-    padding-top: var(--sp-5);
-    border-top: 1px solid var(--rule);
-    color: var(--text);
-    font-size: 15px;
-  }
   .product-actions {
     margin-top: var(--sp-7);
     display: flex;
@@ -594,10 +629,12 @@ const gluming = products[0];
       height: auto;
     }
     .tech-panel,
-    .tech-card,
     .tech-summary {
       width: 100%;
       padding-right: 0;
+    }
+    .tech-card {
+      width: 100%;
     }
     .tech-panel {
       padding-bottom: 8px;

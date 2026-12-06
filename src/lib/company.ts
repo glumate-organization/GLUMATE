@@ -29,9 +29,11 @@ export const company = {
   bizItem: '응용 소프트웨어 개발 및 공급업',
   taxType: '일반과세자',
 
-  address: '대전광역시 대덕구 한남로 70, B203호 (오정동, 한남대학교 캠퍼스혁신파크)',
-  addressShort: '대전광역시 대덕구 한남로 70, B203호',
-  addressBuilding: '한남대학교 캠퍼스혁신파크 B동 203호',
+  // 2026.12 사무실 이전 반영 (대전소셜벤처캠퍼스). 이전 주소: 대덕구 한남로 70, B203호.
+  address: '대전광역시 중구 중앙로 118, 4층 402호 (대전소셜벤처캠퍼스)',
+  addressShort: '대전광역시 중구 중앙로 118, 4층 402호',
+  addressBuilding: '대전소셜벤처캠퍼스 4층 402호',
+  addressDistrict: '중구',
 
   // 메일은 Google Workspace 로 제공받는 주소다. glumate.org 도메인 자체는
   // 회사 소유가 아니므로 웹사이트 주소로 쓰지 않는다. 웹은 glumate.co.kr 하나뿐.

@@ -77,3 +77,41 @@ export const products: Product[] = [
     ],
   },
 ];
+
+// ── 분위기 사진 ────────────────────────────────────────
+// Higgsfield 로 생성한 연출 사진 (실제 고객·직원·현장이 아니다). 실제 현장 사진은 매거진(src/assets/magazine)에만 둔다.
+// 톤: 깊은 네이비 그레이딩, 차분한 에디토리얼, 글자·로고 없음.
+import sensorArm from '../assets/mood/sensor-arm.jpg';
+import sensorApply from '../assets/mood/sensor-apply.jpg';
+import riverRun from '../assets/mood/river-run.jpg';
+import runShoes from '../assets/mood/run-shoes.jpg';
+import mealPhone from '../assets/mood/meal-phone.jpg';
+import phoneStill from '../assets/mood/phone-still.jpg';
+import dawnRiver from '../assets/mood/dawn-river.jpg';
+import nightDesk from '../assets/mood/night-desk.jpg';
+import morningDesk from '../assets/mood/morning-desk.jpg';
+
+export interface MoodPhoto {
+  img: ImageMetadata;
+  alt: string;
+}
+
+export const mood = {
+  sensorArm: { img: sensorArm, alt: '팔 뒤쪽에 붙인 연속혈당측정 센서' },
+  sensorApply: { img: sensorApply, alt: '팔에 연속혈당측정 센서를 붙이는 손' },
+  riverRun: { img: riverRun, alt: '해 질 녘 강변을 달리는 사람' },
+  runShoes: { img: runShoes, alt: '저녁 산책로를 달리는 운동화' },
+  mealPhone: { img: mealPhone, alt: '식사 앞에서 휴대폰을 보는 손' },
+  phoneStill: { img: phoneStill, alt: '물 한 잔과 과일 옆에 놓인 휴대폰' },
+  // 와이드 배너 (21:9) — 회사 소개 / 기술 / 문의 페이지 머리
+  dawnRiver: { img: dawnRiver, alt: '새벽 강변 산책로를 걷고 달리는 사람들' },
+  nightDesk: { img: nightDesk, alt: '밤, 데이터 그래프가 띄워진 노트북과 설계 노트' },
+  morningDesk: { img: morningDesk, alt: '아침 햇살이 드는 창가의 책상' },
+} satisfies Record<string, MoodPhoto>;
+
+/** 특허 출원 영역(credentials.ts patentAreas 의 no)별 사진 — 홈 카드 / 기술 페이지 */
+export const patentPhotos: Record<string, { home: MoodPhoto; tech: MoodPhoto }> = {
+  '01': { home: mood.sensorArm, tech: mood.sensorApply },
+  '02': { home: mood.riverRun, tech: mood.runShoes },
+  '03': { home: mood.mealPhone, tech: mood.phoneStill },
+};

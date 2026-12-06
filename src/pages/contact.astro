@@ -2,12 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import { company } from '../lib/company';
 import { mailto } from '../lib/mail';
+import Banner from '../components/Banner.astro';
+import { mood } from '../lib/assets';
 
 const title = '문의 — 글루메이트 (GLUMATE)';
 const description =
-  '글루메이트 문의는 이메일(glumate@glumate.org)로 받습니다. 사무실은 대전 한남대학교 캠퍼스혁신파크에 있습니다.';
+  '글루메이트 문의는 이메일(glumate@glumate.org)로 받습니다. 사무실은 대전소셜벤처캠퍼스(대전 중구 중앙로 118)에 있습니다.';
 
-const mapQuery = encodeURIComponent('한남대학교 캠퍼스혁신파크');
+const mapQuery = encodeURIComponent('대전소셜벤처캠퍼스');
 
 // 문의 창구는 메일 하나다. 유형마다 제목을 미리 채워 두어 받는 쪽에서 바로 분류된다.
 const topics = [
@@ -64,10 +66,17 @@ const topics = [
         </ul>
       </div>
     </div>
+    <div class="contact-banner">
+      <Banner photo={mood.morningDesk} />
+    </div>
   </section>
 </Layout>
 
 <style>
+  .contact-banner {
+    position: relative;
+    margin-top: var(--section-y);
+  }
   .page {
     position: relative;
     padding: clamp(56px, 7vw, 92px) 0 clamp(72px, 9vw, 128px);
