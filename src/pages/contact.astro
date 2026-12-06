@@ -20,6 +20,8 @@ const topics = [
 ---
 
 <Layout title={title} description={description}>
+  <Banner photo={mood.morningDesk} />
+
   <section class="page">
     <div class="page-grid-bg" aria-hidden="true"></div>
     <div class="container">
@@ -66,17 +68,10 @@ const topics = [
         </ul>
       </div>
     </div>
-    <div class="contact-banner">
-      <Banner photo={mood.morningDesk} />
-    </div>
   </section>
 </Layout>
 
 <style>
-  .contact-banner {
-    position: relative;
-    margin-top: var(--section-y);
-  }
   .page {
     position: relative;
     padding: clamp(56px, 7vw, 92px) 0 clamp(72px, 9vw, 128px);
