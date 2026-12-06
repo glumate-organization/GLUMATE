@@ -26,7 +26,7 @@ export const logos = {
 
 // ── 제품 이미지 (글루밍) ───────────────────────────────
 import glumingLogo from '../assets/product/gluming-logo.png';
-// 앱 화면 — 2026.11 시뮬레이터 캡처 (문서작업전용폴더/앱화면캡처본/2026.11.11)
+// 앱 화면 — 2026.11.27 IR 자료용 캡처 (문서작업전용폴더/mockup/captures/iphone)
 import glumingHome from '../assets/product/gluming-home.png';
 import glumingSim from '../assets/product/gluming-sim.png';
 import glumingReport from '../assets/product/gluming-report.png';
