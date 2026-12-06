@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { articles, articleHref } from '../../lib/magazine';
+import { url } from '../../lib/url';
+
+const title = '매거진 — 글루메이트 (GLUMATE)';
+const description =
+  '글루메이트의 수상·선정 소식과 지역에서 운영한 프로그램 이야기를 모았습니다.';
+
+const list = [...articles].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<Layout title={title} description={description}>
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow intro" style="--i:0">Magazine · 매거진</span>
+      <h1 class="page-title">
+        <span class="line" style="--i:0"><span>글루메이트 소식</span></span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="list-section">
+    <div class="container">
+      <ul class="cards" data-reveal="stagger">
+        {
+          list.map((a) => (
+            <li>
+              <a class="card" href={url(articleHref(a.slug))}>
+                <div class="card-media">
+                  <Image
+                    src={a.cover.img}
+                    alt={a.cover.alt}
+                    widths={[400, 720]}
+                    sizes="(max-width: 860px) 100vw, 380px"
+                  />
+                </div>
+                <p class="card-meta">
+                  <span class="card-cat">{a.category}</span>
+                  <time datetime={a.date}>{a.dateLabel}</time>
+                </p>
+                <h2 class="card-title">{a.title}</h2>
+                <p class="card-sum">{a.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-head {
+    padding: clamp(56px, 7vw, 92px) 0 var(--sp-7);
+  }
+  .page-title {
+    font-size: var(--fs-h1);
+    letter-spacing: -0.042em;
+  }
+
+  .list-section {
+    padding: 0 0 var(--section-y);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-8) var(--sp-6);
+    margin: 0;
+    padding: var(--sp-7) 0 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .card {
+    display: block;
+  }
+  .card-media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+  }
+  .card-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-2) var(--ease);
+  }
+  .card:hover .card-media :global(img) {
+    transform: scale(1.03);
+  }
+  .card-meta {
+    display: flex;
+    gap: var(--sp-3);
+    margin-top: var(--sp-4);
+    color: var(--text-3);
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .card-cat {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .card-title {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-h3);
+    line-height: var(--lh-title);
+    letter-spacing: -0.035em;
+    transition: color var(--dur-1) var(--ease);
+  }
+  .card:hover .card-title {
+    color: var(--navy);
+  }
+  .card-sum {
+    margin-top: var(--sp-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 980px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .cards {
+      grid-template-columns: 1fr;
+      gap: var(--sp-7);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-media :global(img) {
+      transition: none;
+    }
+    .card:hover .card-media :global(img) {
+      transform: none;
+    }
+  }
+</style>

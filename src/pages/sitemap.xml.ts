@@ -5,12 +5,15 @@
 
 import type { APIRoute } from 'astro';
 import { company } from '../lib/company';
+import { articles } from '../lib/magazine';
 
 const routes: { path: string; priority: string; changefreq: string }[] = [
   { path: '/', priority: '1.0', changefreq: 'monthly' },
   { path: '/about/', priority: '0.9', changefreq: 'monthly' },
   { path: '/technology/', priority: '0.9', changefreq: 'monthly' },
   { path: '/products/', priority: '0.9', changefreq: 'monthly' },
+  { path: '/magazine/', priority: '0.8', changefreq: 'weekly' },
+  ...articles.map((a) => ({ path: `/magazine/${a.slug}/`, priority: '0.6', changefreq: 'yearly' })),
   { path: '/contact/', priority: '0.7', changefreq: 'yearly' },
   { path: '/privacy/', priority: '0.4', changefreq: 'yearly' },
 ];

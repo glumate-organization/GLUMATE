@@ -100,48 +100,60 @@ export const ipTotals = {
     .reduce((n, i) => n + i.count, 0),
 };
 
-/** 선정 · 파트너십 — 엠블럼 상패로 보여준다. */
+/**
+ * 수상 · 선정 · 파트너십 — 홈/회사 소개에서 한 줄씩 가볍게 보여주고,
+ * 줄을 누르면 자세한 내용(매거진 기사, 기술·회사 소개 페이지)으로 간다.
+ * 최신순. href 는 url() 을 거치기 전의 내부 경로.
+ */
 export interface Honor {
   key: string;
-  emblem: 'medal' | 'laurel' | 'seal';
-  /** 맨 위 전체 폭으로 크게 보여줄 상패 */
-  featured?: boolean;
-  /** 엠블럼 가운데 새기는 짧은 표기 */
-  mark: string;
+  kind: '수상' | '선정' | '파트너십';
   org: string;
   title: string;
-  sub: string;
   date: string;
+  href: string;
 }
 
 export const honors: Honor[] = [
   {
-    key: 'wellness-makers',
-    emblem: 'medal',
-    featured: true,
-    mark: '대상',
-    org: '대전광역시',
-    title: '장대 웰니스 메이커스 대상 수상',
-    sub: '1위 수상 후 대전시와 함께 지역 시민을 위한 혈당 관리 프로그램을 운영하고 있습니다.',
-    date: '2026.10',
+    key: 'kase-idea-award',
+    kind: '수상',
+    org: '(사)한국창업학회',
+    title: '창업아이디어경진대회 최우수상',
+    date: '2026.11',
+    href: '/magazine/kase-idea-award',
   },
   {
-    key: 'startup-academy',
-    emblem: 'laurel',
-    mark: '16',
-    org: '중소벤처기업진흥공단',
-    title: '청년창업사관학교 16기 선정',
-    sub: '창업 지원 프로그램',
-    date: '2026.03',
+    key: 'cnu-sw-startup',
+    kind: '선정',
+    org: '충남대학교 SW중심대학사업단',
+    title: 'CNU SW우수창업기업 선정',
+    date: '2026.11',
+    href: '/magazine/cnu-sw-startup',
+  },
+  {
+    key: 'wellness-makers',
+    kind: '수상',
+    org: '대전광역시',
+    title: '장대 웰니스 메이커스 대상',
+    date: '2026.10',
+    href: '/magazine/jangdae-wellness-makers',
   },
   {
     key: 'isens',
-    emblem: 'seal',
-    mark: 'i-SENS',
+    kind: '파트너십',
     org: '㈜아이센스',
-    title: '개발 파트너십 체결',
-    sub: '케어센스 에어 데이터 연동 · 센서 공급 협력',
+    title: '케어센스 에어 개발 파트너십',
     date: '2026.07',
+    href: '/technology',
+  },
+  {
+    key: 'startup-academy',
+    kind: '선정',
+    org: '중소벤처기업진흥공단',
+    title: '청년창업사관학교 16기 선정',
+    date: '2026.03',
+    href: '/about#history',
   },
 ];
 

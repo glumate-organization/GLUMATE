@@ -1,346 +1,127 @@
 ---
-// 수상 · 선정 · 파트너십 상패 — 네이비 잉크 면 위에 엠블럼(메달 / 월계수 / 인장) + 기관 · 제목.
-// featured(대상)는 맨 위 전체 폭으로 한 단계 크게 둔다.
-// 화면에 들어오면 월계수 잎이 아래에서 위로 한 장씩 돋고, 인장 테두리가 그려진다 (CSS 스크롤 타임라인, JS 0).
-// 미지원 브라우저·모션 줄이기 설정에서는 처음부터 완성된 모습으로 보인다.
-// 입주(residency)는 상패보다 한 단계 낮춰 맨 아래 한 줄로 둔다.
+// 수상 · 선정 · 파트너십 — 한눈에 훑어보는 한 줄 목록.
+// 자세한 이야기는 각 줄을 눌러 매거진 기사나 기술·회사 소개 페이지에서 본다.
+// 장식(엠블럼·그라데이션) 없이 날짜 · 구분 · 제목 · 기관만. 데이터는 credentials.ts.
 import { honors, residency } from '../lib/credentials';
-
-// 월계수 한쪽 가지 — 반지름 46 원호의 왼쪽(아래 240° → 위 110°)을 따라 잎 7장. 반대쪽은 좌우 반전.
-const R = 46;
-const leaves = Array.from({ length: 7 }, (_, i) => {
-  const deg = 240 - i * 21.5;
-  const rad = (deg * Math.PI) / 180;
-  return {
-    i,
-    x: 60 + R * Math.cos(rad),
-    y: 60 - R * Math.sin(rad),
-    rot: 90 - deg - 28,
-    size: 1 - i * 0.06,
-  };
-});
+import { url } from '../lib/url';
 ---
 
 <div class="honors">
-  {
-    honors.map((h) => (
-      <article class:list={['honor', { 'is-featured': h.featured }]}>
-        <div class:list={['emblem', `is-${h.emblem}`]} aria-hidden="true">
-          <svg viewBox="0 0 120 120" width="112" height="112">
-            {h.emblem === 'medal' ? (
-              <>
-                <path class="ribbon" d="M46 80 L34 114 L45 108 L52 116 L60 86 Z" />
-                <path class="ribbon" d="M74 80 L86 114 L75 108 L68 116 L60 86 Z" />
-                <circle class="medal-face" cx="60" cy="50" r="40" />
-                <circle class="ring" pathLength="1" cx="60" cy="50" r="40" fill="none" />
-                <circle class="ring-inner" cx="60" cy="50" r="32" fill="none" />
-                <text x="60" y="44" text-anchor="middle" class="medal-kicker">
-                  1st
-                </text>
-                <text x="60" y="64" text-anchor="middle" class="mark mark-md">
-                  {h.mark}
-                </text>
-              </>
-            ) : h.emblem === 'laurel' ? (
-              <>
-                {[1, -1].map((side) => (
-                  <g transform={side === -1 ? 'translate(120 0) scale(-1 1)' : undefined}>
-                    <path class="stem" d="M44.3 103.2 A46 46 0 0 1 48.1 15.6" fill="none" />
-                    {leaves.map((l) => (
-                      <g transform={`translate(${l.x.toFixed(1)} ${l.y.toFixed(1)}) rotate(${l.rot})`}>
-                        <ellipse
-                          class="leaf"
-                          style={`--i:${l.i}`}
-                          rx={(9 * l.size).toFixed(1)}
-                          ry={(4.2 * l.size).toFixed(1)}
-                        />
-                      </g>
-                    ))}
-                  </g>
-                ))}
-                <text x="60" y="68" text-anchor="middle" class="mark mark-lg">
-                  {h.mark}
-                </text>
-              </>
-            ) : (
-              <>
-                <defs>
-                  <path id={`ring-${h.key}`} d="M60 60 m-40 0 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0" />
-                </defs>
-                <circle class="ring" pathLength="1" cx="60" cy="60" r="52" fill="none" />
-                <circle class="ring-inner" cx="60" cy="60" r="30" fill="none" />
-                <text class="ring-text">
-                  <textPath href={`#ring-${h.key}`} startOffset="0">
-                    DEVELOPMENT PARTNERSHIP · CGM ·
-                  </textPath>
-                </text>
-                <text x="60" y="64" text-anchor="middle" class="mark mark-sm">
-                  {h.mark}
-                </text>
-              </>
-            )}
-          </svg>
-        </div>
-        <div class="honor-text">
-          <p class="honor-org">
-            {h.org}
+  <ul class="honor-list">
+    {
+      honors.map((h) => (
+        <li>
+          <a class="honor" href={url(h.href)}>
             <span class="honor-date">{h.date}</span>
-          </p>
-          <h3 class="honor-title">{h.title}</h3>
-          <p class="honor-sub">{h.sub}</p>
-        </div>
-      </article>
-    ))
-  }
+            <span class="honor-kind">{h.kind}</span>
+            <span class="honor-main">
+              <span class="honor-title">{h.title}</span>
+              <span class="honor-org">{h.org}</span>
+            </span>
+            <span class="honor-go" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
   <p class="residency">
-    <span class="residency-dot" aria-hidden="true"></span>
-    <span class="residency-name">{residency.name} {residency.role}</span>
-    <span class="residency-meta">{residency.org} 운영 · {residency.since} 입주</span>
+    {residency.name} {residency.role} · {residency.org} 운영 · {residency.since} 입주
   </p>
 </div>
 
 <style>
-  .honors {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--navy-ink);
-    color: var(--on-dark);
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    isolation: isolate;
+  .honor-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
   }
-  .honors::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image: var(--grid-dark);
-    background-size: 48px 48px;
-    pointer-events: none;
+  .honor-list li {
+    border-bottom: 1px solid var(--rule);
   }
   .honor {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-6);
-    padding: var(--sp-7) var(--sp-7);
+    display: grid;
+    grid-template-columns: 92px 76px 1fr auto;
+    align-items: baseline;
+    gap: var(--sp-4);
+    padding: var(--sp-5) var(--sp-3);
+    transition: background var(--dur-1) var(--ease);
   }
-  .honor + .honor:not(.is-featured) {
-    border-left: 1px solid var(--rule-dark);
-  }
-  /* 대상 — 전체 폭, 한 단계 크게. 아래 두 상패와 선으로 나뉜다 */
-  .honor.is-featured {
-    grid-column: 1 / -1;
-    padding-block: var(--sp-8);
-    border-bottom: 1px solid var(--rule-dark);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 70%);
-  }
-  .honor.is-featured + .honor {
-    border-left: 0;
-  }
-  .is-featured .emblem svg {
-    width: 132px;
-  }
-  .is-featured .honor-title {
-    font-size: var(--fs-h2);
-  }
-  .is-featured .honor-sub {
-    margin-top: var(--sp-2);
-    max-width: 560px;
-    font-size: var(--fs-body);
-    line-height: 1.7;
-  }
-
-  /* ── 엠블럼 ── */
-  .emblem {
-    flex: none;
-    color: var(--on-dark-accent);
-  }
-  .emblem svg {
-    display: block;
-    width: 104px;
-    height: auto;
-    overflow: visible;
-  }
-  .stem {
-    stroke: currentColor;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    opacity: 0.7;
-  }
-  .leaf {
-    fill: currentColor;
-    transform-origin: 0 0;
-  }
-  .ring {
-    stroke: currentColor;
-    stroke-width: 1.6;
-  }
-  .ring-inner {
-    stroke: currentColor;
-    stroke-width: 0.8;
-    stroke-dasharray: 2 3;
-    opacity: 0.55;
-  }
-  .ring-text {
-    fill: currentColor;
-    font-size: 8.4px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    opacity: 0.85;
-  }
-  .mark {
-    fill: var(--on-dark);
-    font-family: var(--font-sans);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-  }
-  .mark-lg {
-    font-size: 26px;
-  }
-  .mark-md {
-    font-size: 21px;
-  }
-  .medal-face {
-    fill: rgba(255, 255, 255, 0.06);
-  }
-  .medal-kicker {
-    fill: currentColor;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-  }
-  .ribbon {
-    fill: currentColor;
-    opacity: 0.55;
-  }
-  .mark-sm {
-    font-size: 11px;
-    letter-spacing: 0.02em;
-  }
-
-  /* ── 글 ── */
-  .honor-org {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-2) var(--sp-3);
-    color: var(--on-dark-2);
-    font-size: var(--fs-sm);
+  .honor:hover {
+    background: var(--surface);
   }
   .honor-date {
-    padding: 2px 9px;
-    border: 1px solid var(--rule-dark);
-    border-radius: var(--r-pill);
-    font-size: var(--fs-xs);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.04em;
-  }
-  .honor-title {
-    margin-top: var(--sp-2);
-    color: #fff;
-    font-size: var(--fs-h3);
-    letter-spacing: -0.035em;
-  }
-  .honor-sub {
-    margin-top: var(--sp-1);
-    color: var(--on-dark-2);
+    color: var(--text-3);
     font-size: var(--fs-sm);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
   }
-
-  /* ── 입주 한 줄 — 두 칸 아래 전체 폭, 작게 ── */
-  .residency {
-    grid-column: 1 / -1;
+  .honor-kind {
+    color: var(--navy);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  .honor-main {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-1) var(--sp-3);
-    padding: var(--sp-4) var(--sp-7);
-    border-top: 1px solid var(--rule-dark);
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-4);
+    min-width: 0;
+  }
+  .honor-title {
+    color: var(--text);
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    transition: color var(--dur-1) var(--ease);
+  }
+  .honor-org {
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+  }
+  .honor-go {
+    color: var(--text-3);
+    transition: transform var(--dur-2) var(--ease), color var(--dur-1) var(--ease);
+  }
+  .honor:hover .honor-title,
+  .honor:hover .honor-go {
+    color: var(--navy);
+  }
+  .honor:hover .honor-go {
+    transform: translateX(4px);
+  }
+
+  .residency {
+    margin-top: var(--sp-4);
+    padding-inline: var(--sp-3);
+    color: var(--text-3);
     font-size: var(--fs-xs);
   }
-  .residency-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--on-dark-accent);
-  }
-  .residency-name {
-    color: var(--on-dark);
-    font-weight: 600;
-  }
-  .residency-meta {
-    color: var(--on-dark-2);
-  }
 
-  /* ── 스크롤에 맞춰 엠블럼이 완성된다 ── */
-  @keyframes leaf-grow {
-    from {
-      transform: scale(0);
-      opacity: 0;
-    }
-  }
-  @keyframes ring-draw {
-    from {
-      stroke-dashoffset: 1;
-    }
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-  }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .honor {
-        view-timeline-name: --honor;
-      }
-      .leaf {
-        animation: leaf-grow linear both;
-        animation-timeline: --honor;
-        animation-range: entry calc(10% + var(--i) * 7%) entry calc(40% + var(--i) * 7%);
-      }
-      .ring {
-        stroke-dasharray: 1;
-        animation: ring-draw linear both;
-        animation-timeline: --honor;
-        animation-range: entry 15% entry 85%;
-      }
-      .honor-text {
-        animation: rise linear both;
-        animation-timeline: --honor;
-        animation-range: entry 30% entry 75%;
-      }
-    }
-  }
-
-  @media (max-width: 860px) {
-    .honors {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 640px) {
     .honor {
-      padding: var(--sp-6) var(--sp-5);
-      gap: var(--sp-5);
+      grid-template-columns: auto 1fr auto;
+      row-gap: var(--sp-1);
+      padding: var(--sp-4) var(--sp-1);
     }
-    .honor + .honor:not(.is-featured) {
-      border-left: 0;
-      border-top: 1px solid var(--rule-dark);
+    .honor-main {
+      grid-column: 1 / 3;
+      grid-row: 2;
+      flex-direction: column;
+      gap: 2px;
     }
-    .honor.is-featured {
-      padding-block: var(--sp-6);
+    .honor-go {
+      grid-row: 1 / 3;
+      grid-column: 3;
+      align-self: center;
     }
-    .is-featured .emblem svg {
-      width: 96px;
-    }
-    .is-featured .honor-title {
-      font-size: var(--fs-h3);
-    }
-    .emblem svg {
-      width: 84px;
-    }
-    .residency {
-      padding: var(--sp-4) var(--sp-5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .honor-go {
+      transition: none;
     }
   }
 </style>

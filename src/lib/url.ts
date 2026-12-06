@@ -16,9 +16,13 @@
  */
 export function url(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/+$/, ''); // 끝 슬래시 제거
-  if (path === '/') return base === '' ? '/' : `${base}/`;
-  let p = path.startsWith('/') ? path : `/${path}`;
+  // '/about#history' → 경로와 해시를 나눠서, 슬래시는 경로 끝에만 붙인다.
+  const hashAt = path.indexOf('#');
+  const hash = hashAt >= 0 ? path.slice(hashAt) : '';
+  const bare = hashAt >= 0 ? path.slice(0, hashAt) : path;
+  if (bare === '/' || bare === '') return (base === '' ? '/' : `${base}/`) + hash;
+  let p = bare.startsWith('/') ? bare : `/${bare}`;
   const isFile = /\.[a-z0-9]+$/i.test(p);
   if (!isFile && !p.endsWith('/')) p = `${p}/`;
-  return `${base}${p}`;
+  return `${base}${p}${hash}`;
 }

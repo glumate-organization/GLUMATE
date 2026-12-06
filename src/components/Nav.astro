@@ -8,9 +8,11 @@ const items = [
   { href: '/about', label: '회사 소개' },
   { href: '/technology', label: '기술' },
   { href: '/products', label: '제품' },
+  { href: '/magazine', label: '매거진' },
   { href: '/contact', label: '문의' },
 ];
-const isActive = (href: string) => path === href || path === `${href}/`;
+// 하위 경로(/magazine/<기사>/)에서도 상위 메뉴를 켠다. base 경로 배포까지 고려해 url() 결과와 비교한다.
+const isActive = (href: string) => path.startsWith(url(href));
 ---
 
 <header class="nav">
