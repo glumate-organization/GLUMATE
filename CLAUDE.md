@@ -51,7 +51,8 @@
 - 브랜드색 `--navy: #004294` — 로고 원본 PNG에서 직접 샘플링한 값이다. 임의로 바꾸지 않는다.
 - 색·간격·반경·글자크기는 `global.css`의 CSS 변수만 쓴다. **하드코딩 금지**, 새 `clamp()` 만들지 말 것.
 - 컨셉은 "설계도(blueprint)": 얇은 헤어라인, 규칙적 격자(`--grid-light`/`--grid-dark`), 작은 반경, 절제된 그림자.
-- 로고는 배경에 맞춰 고른다. 밝은 면 = `logos.horizontal`(네이비), 네이비 면 = `logos.horizontalWhite`.
+- 로고는 **'GLUMATE' 워드마크만** 쓴다 (GM 심볼·국문 '글루메이트' 병기 X, 정훈님 결정 2026.12).
+  밝은 면 = `logos.wordmark`(네이비), 네이비 면 = `logos.wordmarkWhite`. 가로 락업에서 심볼만 잘라낸 원본이다.
   **CSS 필터로 로고 색을 뒤집지 않는다.** 화이트 원본이 이미 있다.
 
 ## 4. 모션 (`src/scripts/motion.ts`)

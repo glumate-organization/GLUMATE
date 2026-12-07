@@ -13,6 +13,9 @@ import logoVertical from '../assets/brand/logo-vertical.png'; // 세로 락업 +
 import logoVerticalWhite from '../assets/brand/logo-vertical-white.png'; // 세로 락업 (화이트)
 import mark from '../assets/brand/mark.png'; // GM 심볼 (네이비)
 import markWhite from '../assets/brand/mark-white.png'; // GM 심볼 (화이트)
+// 워드마크 — 가로 락업에서 GM 심볼을 잘라낸 'GLUMATE' 글자만. 헤더·푸터·히어로는 이것만 쓴다 (2026.12 결정).
+import wordmark from '../assets/brand/wordmark.png'; // 1080×170 (네이비)
+import wordmarkWhite from '../assets/brand/wordmark-white.png'; // 1080×170 (화이트)
 
 export const logos = {
   horizontal: logoHorizontal,
@@ -22,6 +25,8 @@ export const logos = {
   verticalWhite: logoVerticalWhite,
   mark,
   markWhite,
+  wordmark,
+  wordmarkWhite,
 };
 
 // ── 제품 이미지 (글루밍) ───────────────────────────────
@@ -116,3 +121,29 @@ export const techPhotos: Record<string, { home: MoodPhoto; tech: MoodPhoto }> = 
   '02': { home: mood.riverRun, tech: mood.runShoes },
   '03': { home: mood.mealPhone, tech: mood.phoneStill },
 };
+
+// ── 홈 히어로 장면 ─────────────────────────────────────
+// Higgsfield(Seedance 2.5)로 생성한 7초 배경 영상 (실제 고객·현장이 아니다). 무음, 720p.
+// 장면마다 제목 괄호 안 단어가 함께 바뀐다: "[ 점심 먹기 ] 전에, 혈당 흐름을 먼저 봐요."
+// 순서대로 돌고, 한 바퀴가 약 30초다. poster 는 영상 첫 프레임 (모션 끈 사용자·로딩 중에 보인다).
+import heroLunch from '../assets/hero/lunch.mp4';
+import heroWalk from '../assets/hero/walk.mp4';
+import heroRun from '../assets/hero/run.mp4';
+import heroNight from '../assets/hero/night.mp4';
+import heroLunchPoster from '../assets/hero/lunch.jpg';
+import heroWalkPoster from '../assets/hero/walk.jpg';
+import heroRunPoster from '../assets/hero/run.jpg';
+import heroNightPoster from '../assets/hero/night.jpg';
+
+export interface HeroScene {
+  word: string;
+  video: string;
+  poster: ImageMetadata;
+}
+
+export const heroScenes: HeroScene[] = [
+  { word: '점심 먹기', video: heroLunch, poster: heroLunchPoster },
+  { word: '저녁 산책', video: heroWalk, poster: heroWalkPoster },
+  { word: '아침 달리기', video: heroRun, poster: heroRunPoster },
+  { word: '야식 먹기', video: heroNight, poster: heroNightPoster },
+];

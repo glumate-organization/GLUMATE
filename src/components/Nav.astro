@@ -19,10 +19,10 @@ const isActive = (href: string) => path.startsWith(url(href));
   <div class="container nav-inner">
     <a href={url('/')} class="brand" aria-label="글루메이트 홈">
       <Image
-        src={logos.horizontal}
-        alt="글루메이트 GLUMATE"
-        width={220}
-        height={40}
+        src={logos.wordmark}
+        alt="GLUMATE"
+        width={140}
+        height={22}
         densities={[1, 2]}
         loading="eager"
       />
@@ -71,7 +71,7 @@ const isActive = (href: string) => path.startsWith(url(href));
     flex: 0 0 auto;
   }
   .brand :global(img) {
-    height: 26px;
+    height: 20px;
     width: auto;
   }
   .nav-links {

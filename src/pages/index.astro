@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Honors from '../components/Honors.astro';
 import Compare from '../components/Compare.astro';
-import { logos, techPhotos, products } from '../lib/assets';
+import { techPhotos, products, heroScenes } from '../lib/assets';
 import { company } from '../lib/company';
 import { techAreas } from '../lib/credentials';
 import { links } from '../lib/links';
@@ -15,56 +15,77 @@ const title = '글루메이트 (GLUMATE) — 더 많은 사람들이 건강하�
 const description =
   '글루메이트는 연속혈당측정 데이터를 일상의 행동으로 잇는 헬스케어 소프트웨어 회사입니다. 대전시 장대 웰니스 메이커스 대상을 받았고, ㈜아이센스와 개발 파트너십을 맺었으며, 청년창업사관학교 16기에 선정되었습니다.';
 
-// 히어로 제목 — 줄 단위로 마스크 리빌된다
-const heroLines = ['더 많은 사람이', '건강하게 사는 세상,', '우리가 만들어요.'];
+// 히어로 — 배경 영상과 괄호 안 단어가 장면마다 함께 바뀐다 (heroScenes, assets.ts)
+const SCENE_MS = 7000;
 
 const gluming = products[0];
 ---
 
 <Layout title={title} description={description}>
   <!-- ─── 1. HERO ─────────────────────────────────────── -->
-  <section class="hero">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
+  <!-- 배경 영상이 약 7초마다 크로스페이드되고, 제목 괄호 안 단어가 장면에 맞춰 바뀐다.
+       JS가 없으면 첫 장면만 반복 재생된다. 모션을 끈 사용자에게는 첫 장면 정지 화면만 보인다. -->
+  <section class="hero" data-hero data-scene-ms={SCENE_MS}>
+    <div class="hero-media" aria-hidden="true">
+      {
+        heroScenes.map((s, i) => (
+          <video
+            class:list={['hero-clip', { 'is-on': i === 0 }]}
+            src={s.video}
+            poster={s.poster.src}
+            muted
+            playsinline
+            preload={i === 0 ? 'auto' : 'none'}
+            autoplay={i === 0}
+            loop={i === 0}
+          />
+        ))
+      }
+      <div class="hero-shade"></div>
+      <div class="hero-grid-bg"></div>
+    </div>
+
     <div class="container hero-inner">
-      <div class="hero-copy">
-        <span class="eyebrow intro" style="--i:0">GLUMATE · 글루메이트</span>
-        <h1 class="hero-title">
-          {
-            heroLines.map((line, i) => (
-              <span class="line" style={`--i:${i}`}>
-                <span class:list={{ accent: i === 1 }}>{line}</span>
+      <h1 class="hero-title">
+        <span class="sr-only">식사·운동 전에, 혈당 흐름을 먼저 봐요.</span>
+        <span class="line" aria-hidden="true" style="--i:0">
+          <span>
+            <span class="slot">
+              <span class="bracket">[</span>
+              <span class="slot-words">
+                {
+                  heroScenes.map((s, i) => (
+                    <span class:list={['slot-word', { 'is-on': i === 0 }]}>{s.word}</span>
+                  ))
+                }
               </span>
-            ))
-          }
-        </h1>
-        <p class="hero-lead intro" style="--i:1">
-          혈당 그래프는 지난 일만 보여줘요.
-          글루메이트는 먹기 전에, 움직이기 전에 먼저 보여줘요.
-        </p>
-        <div class="hero-actions intro" style="--i:2">
-          <a href={url('/technology')} class="btn btn-primary">기술 보기</a>
-          <a href={url('/about')} class="btn btn-ghost">회사 소개</a>
-        </div>
+              <span class="bracket">]</span>
+            </span>
+            전에,
+          </span>
+        </span>
+        <span class="line" aria-hidden="true" style="--i:1">
+          <span>혈당 흐름을 먼저 봐요.</span>
+        </span>
+      </h1>
+      <p class="hero-lead intro" style="--i:1">
+        글루메이트는 연속혈당측정 데이터로 식사와 운동 뒤의 흐름을 미리 그려보는 기술을 만들어요.
+      </p>
+      <div class="hero-actions intro" style="--i:2">
+        <a href={url('/technology')} class="btn btn-primary">기술 보기</a>
+        <a href={url('/about')} class="btn btn-on-dark">회사 소개</a>
       </div>
 
-      <!-- 명판(nameplate) — 스크롤에 따라 살짝 어긋나게 움직인다.
-           등장(.intro)과 패럴랙스는 서로 다른 요소에 건다. 같은 요소에 걸면
-           JS가 쓰는 인라인 transform 이 CSS 등장 transform 을 덮어써 버린다. -->
-      <div class="plate-wrap intro" style="--i:3">
-        <div class="plate" data-parallax="-0.12">
-          <div class="plate-grid" aria-hidden="true"></div>
-          <Image
-            class="plate-logo"
-            src={logos.verticalWhite}
-            alt="글루메이트 GLUMATE 로고"
-            width={420}
-            height={197}
-            densities={[1, 2]}
-            loading="eager"
-          />
-          <p class="plate-sub">{company.slogan}</p>
-        </div>
-      </div>
+      <ol class="hero-steps intro" style="--i:3" aria-hidden="true">
+        {
+          heroScenes.map((s, i) => (
+            <li class:list={['hero-step', { 'is-on': i === 0 }]}>
+              <span class="hero-step-no">{String(i + 1).padStart(2, '0')}</span>
+              <span class="hero-step-bar"><span></span></span>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
@@ -201,37 +222,98 @@ const gluming = products[0];
   /* ── HERO ─────────────────────────────────────────── */
   .hero {
     position: relative;
-    padding: clamp(56px, 7vw, 100px) 0 clamp(56px, 6vw, 88px);
+    display: grid;
+    align-content: center;
+    min-height: min(calc(100svh - var(--nav-h)), 860px);
+    padding: var(--sp-10) 0 var(--sp-9);
+    background: var(--navy-ink);
+    color: var(--on-dark);
     overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero-clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.4s var(--ease), transform 8s linear;
+  }
+  .hero-clip.is-on {
+    opacity: 1;
+    transform: none;
+  }
+  /* 글자 대비 — 왼쪽(문구 쪽)을 네이비로 눌러 준다 */
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(0, 27, 61, 0.86) 0%, rgba(0, 27, 61, 0.55) 48%, rgba(0, 27, 61, 0.2) 100%),
+      linear-gradient(0deg, rgba(0, 27, 61, 0.6) 0%, transparent 40%);
   }
   .hero-grid-bg {
     position: absolute;
     inset: 0;
-    background-image: var(--grid-light);
+    background-image: var(--grid-dark);
     background-size: 64px 64px;
-    mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 82%);
     pointer-events: none;
   }
   .hero-inner {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: center;
   }
   .hero-title {
     font-size: var(--fs-display);
-    line-height: var(--lh-tight);
+    line-height: var(--lh-title);
     letter-spacing: -0.045em;
+    color: #fff;
   }
-  .hero-title .accent {
-    color: var(--navy);
+
+  /* 괄호 안 단어 — 모든 단어를 한 칸에 겹쳐 두어 폭이 가장 긴 단어에 맞춰진다 (줄이 흔들리지 않는다) */
+  .slot {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    margin-right: 0.12em;
   }
+  .bracket {
+    color: var(--on-dark-2);
+    font-weight: 300;
+  }
+  .slot-words {
+    display: inline-grid;
+    overflow: hidden;
+    /* 내려가는 획(ㅂ·ㄱ 받침)이 잘리지 않게 */
+    padding-bottom: 0.08em;
+  }
+  .slot-word {
+    grid-area: 1 / 1;
+    justify-self: center;
+    white-space: nowrap;
+    color: var(--on-dark-accent);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.7s var(--ease), opacity 0.7s var(--ease);
+  }
+  .slot-word.is-on {
+    opacity: 1;
+    transform: none;
+  }
+  .slot-word.is-out {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
   .hero-lead {
     margin-top: var(--sp-6);
     max-width: 520px;
-    color: var(--text-2);
+    color: var(--on-dark-2);
     font-size: var(--fs-lead);
     line-height: var(--lh-body);
   }
@@ -242,37 +324,73 @@ const gluming = products[0];
     gap: 12px;
   }
 
-  .plate {
-    position: relative;
+  /* 장면 표시 — 현재 장면의 선이 7초 동안 차오른다 */
+  .hero-steps {
+    margin-top: var(--sp-9);
+    display: flex;
+    gap: var(--sp-4);
+    list-style: none;
+    padding: 0;
+    max-width: 420px;
+  }
+  .hero-step {
+    flex: 1;
     display: grid;
-    place-items: center;
-    padding: clamp(36px, 4.5vw, 60px) clamp(24px, 3vw, 44px);
-    background: linear-gradient(160deg, var(--navy-deep), var(--navy-ink));
-    border-radius: var(--r-lg);
-    box-shadow: var(--shadow-lg);
+    gap: var(--sp-2);
+    color: var(--on-dark-2);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    transition: color var(--dur-2) var(--ease);
+  }
+  .hero-step.is-on {
+    color: #fff;
+  }
+  .hero-step-bar {
+    display: block;
+    height: 1px;
+    background: var(--rule-dark);
     overflow: hidden;
   }
-  .plate-grid {
-    position: absolute;
-    inset: 0;
-    background-image: var(--grid-dark);
-    background-size: 48px 48px;
+  .hero-step-bar > span {
+    display: block;
+    height: 100%;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: left;
   }
-  .plate-logo {
-    position: relative;
-    width: min(100%, 320px);
-    height: auto;
+  .hero-step.is-done .hero-step-bar > span {
+    transform: none;
   }
-  .plate-sub {
-    position: relative;
-    margin-top: var(--sp-6);
-    padding-top: var(--sp-5);
-    border-top: 1px solid var(--rule-dark);
-    max-width: 340px;
-    color: var(--on-dark-2);
-    font-size: 13.5px;
-    line-height: 1.75;
-    text-align: center;
+  .hero-step.is-on .hero-step-bar > span {
+    animation: hero-fill var(--scene-ms, 7000ms) linear forwards;
+  }
+  .hero.is-paused .hero-step.is-on .hero-step-bar > span {
+    animation-play-state: paused;
+  }
+  @keyframes hero-fill {
+    to {
+      transform: none;
+    }
+  }
+  /* JS 없이는 장면이 넘어가지 않으니 표시도 숨긴다 */
+  :global(html:not(.js)) .hero-steps {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-steps {
+      display: none;
+    }
+    .hero-clip {
+      transition: none;
+      transform: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .hero-shade {
+      background: linear-gradient(0deg, rgba(0, 27, 61, 0.88) 0%, rgba(0, 27, 61, 0.5) 100%);
+    }
   }
 
   /* ── 기술 (핀 구간) ───────────────────────────────── */
@@ -566,3 +684,106 @@ const gluming = products[0];
   }
 
 </style>
+
+<script>
+  // 히어로 장면 순환 — 배경 영상 크로스페이드 + 괄호 단어 교체 + 장면 표시 선.
+  // 타이머는 setTimeout 하나로 돈다 (rAF 의존 없음 → 백그라운드 탭에서도 꼬이지 않는다).
+  // 탭이 숨겨지거나 히어로가 화면 밖이면 멈추고, 돌아오면 그 장면부터 다시 센다.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hero) {
+    const clips = [...hero.querySelectorAll<HTMLVideoElement>('.hero-clip')];
+    const words = [...hero.querySelectorAll<HTMLElement>('.slot-word')];
+    const steps = [...hero.querySelectorAll<HTMLElement>('.hero-step')];
+    const ms = Number(hero.dataset.sceneMs) || 7000;
+    hero.style.setProperty('--scene-ms', `${ms}ms`);
+
+    if (reduce) {
+      // 첫 장면 정지 화면만
+      clips[0]?.pause();
+    } else if (clips.length > 1) {
+      let cur = 0;
+      let timer = 0;
+      let visible = true;
+
+      clips[0].loop = false;
+
+      const play = (v: HTMLVideoElement) => {
+        v.currentTime = 0;
+        v.play().catch(() => {}); // 자동재생이 막혀도 poster 가 보인다
+      };
+      const preload = (i: number) => {
+        const v = clips[i % clips.length];
+        if (v.preload !== 'auto') v.preload = 'auto';
+      };
+
+      const restartStep = (i: number) => {
+        steps.forEach((s, k) => {
+          s.classList.toggle('is-on', k === i);
+          s.classList.toggle('is-done', k < i);
+        });
+        // 같은 요소의 애니메이션을 처음부터 다시 돌린다
+        const bar = steps[i]?.querySelector<HTMLElement>('.hero-step-bar > span');
+        if (bar) {
+          bar.style.animation = 'none';
+          void bar.offsetWidth;
+          bar.style.animation = '';
+        }
+      };
+
+      const go = (next: number) => {
+        const prev = cur;
+        cur = next % clips.length;
+
+        play(clips[cur]);
+        clips[cur].classList.add('is-on');
+        clips[prev].classList.remove('is-on');
+        // 페이드가 끝나면 이전 영상은 멈춘다
+        window.setTimeout(() => {
+          if (prev !== cur) clips[prev].pause();
+        }, 1500);
+
+        words[prev].classList.remove('is-on');
+        words[prev].classList.add('is-out');
+        words[cur].classList.remove('is-out');
+        words[cur].classList.add('is-on');
+        window.setTimeout(() => words[prev].classList.remove('is-out'), 800);
+
+        restartStep(cur);
+        preload(cur + 1);
+        schedule();
+      };
+
+      const schedule = () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => go(cur + 1), ms);
+      };
+
+      const pause = () => {
+        window.clearTimeout(timer);
+        clips[cur].pause();
+        hero.classList.add('is-paused');
+      };
+      const resume = () => {
+        if (document.hidden || !visible) return;
+        hero.classList.remove('is-paused');
+        clips[cur].play().catch(() => {});
+        restartStep(cur);
+        schedule();
+      };
+
+      document.addEventListener('visibilitychange', () => (document.hidden ? pause() : resume()));
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => {
+          visible = e.isIntersecting;
+          visible ? resume() : pause();
+        }).observe(hero);
+      }
+
+      preload(1);
+      restartStep(0);
+      schedule();
+    }
+  }
+</script>
