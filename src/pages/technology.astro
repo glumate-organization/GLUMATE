@@ -4,9 +4,8 @@ import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/url';
 import SectionHead from '../components/SectionHead.astro';
 import ScrollSteps from '../components/ScrollSteps.astro';
-import Banner from '../components/Banner.astro';
 import { techAreas } from '../lib/credentials';
-import { mood, techPhotos } from '../lib/assets';
+import { techPhotos } from '../lib/assets';
 
 const title = '기술 — 글루메이트 (GLUMATE)';
 const description =
@@ -62,10 +61,6 @@ const pipeline = [
       </div>
     </div>
   </section>
-
-  <div class="banner-gap">
-    <Banner photo={mood.nightDesk} />
-  </div>
 
   <!-- ─── 핵심 기술 ─────────────────────────────────────── -->
   <section class="section patents">
@@ -123,9 +118,6 @@ const pipeline = [
 </Layout>
 
 <style>
-  .banner-gap {
-    padding-bottom: var(--section-y);
-  }
   /* ── 페이지 헤더 ──────────────────────────────────── */
   .page-head {
     position: relative;

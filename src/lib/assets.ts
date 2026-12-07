@@ -94,7 +94,6 @@ import runShoes from '../assets/mood/run-shoes.jpg';
 import mealPhone from '../assets/mood/meal-phone.jpg';
 import phoneStill from '../assets/mood/phone-still.jpg';
 import dawnRiver from '../assets/mood/dawn-river.jpg';
-import nightDesk from '../assets/mood/night-desk.jpg';
 import morningDesk from '../assets/mood/morning-desk.jpg';
 
 export interface MoodPhoto {
@@ -109,9 +108,8 @@ export const mood = {
   runShoes: { img: runShoes, alt: '저녁 산책로를 달리는 운동화' },
   mealPhone: { img: mealPhone, alt: '식사 앞에서 휴대폰을 보는 손' },
   phoneStill: { img: phoneStill, alt: '물 한 잔과 과일 옆에 놓인 휴대폰' },
-  // 와이드 배너 (21:9) — 회사 소개 / 기술 / 문의 페이지 머리
+  // 와이드 배너 (21:9) — 회사 소개(슬로건 배경) / 문의 페이지 머리
   dawnRiver: { img: dawnRiver, alt: '새벽 강변 산책로를 걷고 달리는 사람들' },
-  nightDesk: { img: nightDesk, alt: '밤, 데이터 그래프가 띄워진 노트북과 설계 노트' },
   morningDesk: { img: morningDesk, alt: '아침 햇살이 드는 창가의 책상' },
 } satisfies Record<string, MoodPhoto>;
 

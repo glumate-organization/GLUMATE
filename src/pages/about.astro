@@ -4,7 +4,6 @@ import { url } from '../lib/url';
 import Layout from '../layouts/Layout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Honors from '../components/Honors.astro';
-import Banner from '../components/Banner.astro';
 import { logos, mood } from '../lib/assets';
 import { links } from '../lib/links';
 
@@ -75,21 +74,19 @@ const history = [
     </div>
   </section>
 
-  <Banner photo={mood.dawnRiver} />
-
   <!-- ─── 슬로건 ───────────────────────────────────────── -->
+  <!-- 와이드 사진 위에 슬로건을 얹는다 (사진 배너 + 네이비 블록을 따로 쌓지 않는다). -->
   <section class="statement">
+    <Image
+      class="statement-photo"
+      src={mood.dawnRiver.img}
+      alt=""
+      widths={[720, 1200, 1800, 2400]}
+      sizes="100vw"
+    />
+    <div class="statement-shade" aria-hidden="true"></div>
     <div class="statement-grid-bg" aria-hidden="true"></div>
-    <div class="container statement-inner">
-      <Image
-        class="statement-mark"
-        src={logos.markWhite}
-        alt=""
-        width={140}
-        height={82}
-        densities={[1, 2]}
-        data-parallax="-0.18"
-      />
+    <div class="container statement-inner" data-reveal>
       <blockquote class="statement-text">
         더 많은 사람들이 건강하게 살 수 있는 세상을 만들기 위해<br class="br-lg" />
         최선을 다하는 회사입니다.
@@ -229,26 +226,39 @@ const history = [
   /* ── 슬로건 밴드 ──────────────────────────────────── */
   .statement {
     position: relative;
+    display: grid;
+    align-items: center;
+    min-height: min(42vw, 560px);
     margin-top: var(--section-y);
-    padding: clamp(56px, 7vw, 96px) 0;
-    background: var(--navy);
+    padding: var(--sp-10) 0;
+    background: var(--navy-ink);
     overflow: hidden;
+    isolation: isolate;
+  }
+  .statement :global(.statement-photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .statement-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 27, 61, 0.55) 0%, rgba(0, 27, 61, 0.78) 100%);
   }
   .statement-grid-bg {
     position: absolute;
     inset: 0;
+    z-index: -1;
     background-image: var(--grid-dark);
     background-size: 64px 64px;
   }
   .statement-inner {
     position: relative;
     text-align: center;
-  }
-  .statement-mark {
-    width: 68px;
-    height: auto;
-    margin: 0 auto var(--sp-6);
-    opacity: 0.9;
   }
   .statement-text {
     margin: 0;
